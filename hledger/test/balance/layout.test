@@ -401,3 +401,19 @@ Balance changes in 2021-01:
  Equity:Opening || INR        -1.00 
 ----------------++------------------
                 ||                0 
+
+# ** 27. A tree-mode balance report with --layout=bare should indent subaccounts. (#2470)
+<
+2024-01-01
+    a:aa:aaa    1
+    a:aa:aab    2
+    a:ab        3
+    b          -6
+
+$ hledger -f - bal -tN --layout=bare
+  6    a       
+  3      aa    
+  1        aaa 
+  2        aab 
+  3      ab    
+ -6    b       
